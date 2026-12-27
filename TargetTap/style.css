@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; font: 500 16px/1.5 system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { letter-spacing: -.055em; line-height: 1.1; }
+button { font: inherit; font-weight: 750; padding: 11px 16px; cursor: pointer; border: none; touch-action: manipulation; transition: transform .15s, filter .15s; }
+button:hover:enabled { filter: brightness(1.09); transform: translateY(-1px); }
+button:active:enabled { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid #fe6935; outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: default; }
+canvas { width: 100%; height: auto; display: block; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+body { background: radial-gradient(ellipse at 20% 20%,#142749,#060e20 65%); color: #f3f9ff; display: grid; place-items: center; }
+main { width: min(94vw,900px); margin: 20px auto; }
+header, .meters, footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+h1 { font-size: clamp(32px,6vw,62px); font-style: italic; }
+span, #clock { color: #44eee1; }
+#clock { font: bold clamp(21px,5vw,44px) monospace; }
+.meters { margin: 22px 0; text-transform: uppercase; font-size: clamp(11px,2vw,15px); color: #acc4e8; }
+strong { display: block; font: bold clamp(20px,4vw,34px) monospace; color: white; }
+#score { color: #ff905e; }
+section { position: relative; border-radius: 20px; overflow: hidden; border: 2px solid #37537a; background: radial-gradient(#315078 1.1px,transparent 1.3px) 0 0/22px 22px,#09152b; }
+canvas { touch-action: none; cursor: crosshair; }
+article { position: absolute; inset: 0; background: #07132d99; display: grid; align-content: center; justify-items: center; gap: clamp(5px,2vw,20px); text-align: center; padding: 8px; }
+h2 { font-size: clamp(19px,4vw,42px); letter-spacing: -.04em; }
+button { color: #06192d; border-radius: 8px; background: #48eadd; }
+#reset { background: #253759; color: white; }
+footer { margin-top: 14px; }
+footer, p { font-size: clamp(12px,2vw,17px); }
+@media(max-width:500px) { canvas { aspect-ratio: 1; } }
+article img { width: clamp(40px,8vw,68px); height: auto; }
+@media(min-width: 501px) and (max-width: 620px) { article img { display: none; } }
