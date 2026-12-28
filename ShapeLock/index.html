@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShapeLock – Geometric Alignment Puzzle</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  
+  <script defer src="script.js"></script>
+</head>
+<body>
+<main>
+  <aside>
+    <img src="assets/favicon.svg" width="58" alt="">
+    <h1>ShapeLock</h1>
+    <p>Slide each piece onto its dotted twin. Match its angle to lock it in place.</p>
+    <div id="stats"></div>
+    <button id="go">Start Game</button>
+    <div id="controls" hidden>
+      <p>Select a shape, then use arrows and R or the controls below.</p>
+      <div class="pad">
+        <button data-key="ArrowUp" aria-label="Up">↑</button>
+        <button data-key="ArrowLeft" aria-label="Left">←</button>
+        <button data-key="r">↻ 90°</button>
+        <button data-key="ArrowRight" aria-label="Right">→</button>
+        <button data-key="ArrowDown" aria-label="Down">↓</button>
+      </div>
+      <button id="reset">Restart Level</button>
+    </div>
+  </aside>
+  <section>
+    <h2 id="level">Three puzzles</h2>
+    <div id="board" aria-label="Puzzle board"></div>
+    <p id="note" role="status">Each lock earns 100 points.</p>
+  </section>
+</main>
+</body>
+</html>
