@@ -1,0 +1,34 @@
+import { create, update } from '../js/game.js';
+import { load } from '../js/settings.js';
+const levels = await load();
+let count = 0;
+function check(name, value) {
+  if (!value) throw Error(name);
+  document.querySelector('pre').textContent += 'PASS  ' + name + '\n';
+  count++;
+}
+let s = create(levels[0]);
+const tick = (keys = {}, action) => update(s, keys, action, 1 / 120);
+tick({}, 'space');
+check('Reversal', s.p.gravity === -1);
+check('Velocity', s.p.vy < 0);
+for (let i = 0; i < 150; i++) tick();
+check('Ceiling', s.p.grounded && s.p.y === 75);
+tick({}, 'space');
+for (let i = 0; i < 150; i++) tick();
+check('Floor', s.p.y === 465);
+s.p.x = 150;
+tick();
+check('Collect', s.gems.length === 2);
+s.p.x = 264;
+tick();
+check('Hazard', s.delay > 0);
+s = create(levels[0]);
+check('Restart', s.gems.length === 3 && s.p.x === 48);
+s.p.x = 914;
+tick();
+check('Locked', !s.result);
+s.gems = [];
+tick();
+check('Activated', s.result === 'win');
+document.title = count + ' passed';
