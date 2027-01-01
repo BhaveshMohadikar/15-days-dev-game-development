@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Crawler",
+    "health": 60,
+    "speed": 45,
+    "reward": 10,
+    "damage": 1
+  },
+  {
+    "name": "Swift",
+    "health": 40,
+    "speed": 85,
+    "reward": 12,
+    "damage": 1
+  },
+  {
+    "name": "Brute",
+    "health": 180,
+    "speed": 30,
+    "reward": 25,
+    "damage": 3
+  }
+]

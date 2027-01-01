@@ -1,0 +1,31 @@
+import { create, update } from '../js/game.js';
+import { load } from '../js/settings.js';
+const levels = await load();
+let count = 0;
+function check(name, value) {
+  if (!value) throw Error(name);
+  document.querySelector('pre').textContent += 'PASS  ' + name + '\n';
+  count++;
+}
+let s = create(levels[0]);
+const tick = (keys = {}, action) => update(s, keys, action, 1 / 120);
+import { target } from '../js/targeting.js';
+tick({}, s.pads[0]);
+check('Placement', s.pads[0].tower.type === 0);
+tick({}, s.pads[0]);
+check('Gold and overlap', s.gold === 175);
+s.prepare = 0;
+tick();
+check('Target', target(s.pads[0], s.army) === s.army[0]);
+check('Cooldown', s.pads[0].tower.cooldown === .7);
+for (let i = 0; i < 60; i++) tick();
+check('Projectile', s.army[0].health === 48);
+s.queue = [];
+s.army[0].health = 1;
+for (let i = 0; i < 150; i++) tick();
+check('Removal and reward', !s.army.length && s.gold === 185);
+check('Wave progression', s.cleared === 1);
+s = create(levels[0]);
+for (let i = 0; i < 6400; i++) tick();
+check('Castle damage', s.health < 20);
+document.title = count + ' passed';

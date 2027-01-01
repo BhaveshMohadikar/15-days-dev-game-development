@@ -1,0 +1,1 @@
+Audio is synthesized in [audio.js](../../js/audio.js). Filtered noise supplies ambience. Short oscillator envelopes follow play events. No external recordings are loaded.

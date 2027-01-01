@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Archer",
+    "cost": 75,
+    "damage": 12,
+    "interval": 0.7,
+    "range": 150,
+    "speed": 410
+  },
+  {
+    "name": "Cannon",
+    "cost": 125,
+    "damage": 35,
+    "interval": 1.8,
+    "range": 170,
+    "speed": 240
+  },
+  {
+    "name": "Magic",
+    "cost": 150,
+    "damage": 24,
+    "interval": 1.1,
+    "range": 190,
+    "speed": 315
+  }
+]
